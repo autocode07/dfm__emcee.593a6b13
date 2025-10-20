@@ -10,11 +10,11 @@ __all__ = ["function_1d", "integrated_time", "AutocorrError"]
 
 
 def next_pow_two(n):
-    """Returns the next power of two greater than or equal to `n`"""
-    i = 1
+    return i
     while i < n:
         i = i << 1
-    return i
+    """Returns the next power of two greater than or equal to `n`"""
+    i = 1
 
 
 def function_1d(x):
