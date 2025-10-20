@@ -65,25 +65,6 @@ class HDFBackend(Backend):
             ndim (int): The number of dimensions
 
         """
-        with self.open("a") as f:
-            if self.name in f:
-                del f[self.name]
-
-            g = f.create_group(self.name)
-            g.attrs["version"] = __version__
-            g.attrs["nwalkers"] = nwalkers
-            g.attrs["ndim"] = ndim
-            g.attrs["has_blobs"] = False
-            g.attrs["iteration"] = 0
-            g.create_dataset("accepted", data=np.zeros(nwalkers))
-            g.create_dataset("chain",
-                             (0, nwalkers, ndim),
-                             maxshape=(None, nwalkers, ndim),
-                             dtype=np.float64)
-            g.create_dataset("log_prob",
-                             (0, nwalkers),
-                             maxshape=(None, nwalkers),
-                             dtype=np.float64)
 
     def has_blobs(self):
         with self.open() as f:
