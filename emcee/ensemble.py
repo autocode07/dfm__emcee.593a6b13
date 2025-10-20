@@ -422,9 +422,9 @@ class EnsembleSampler(object):
             # to use `multiprocessing`), use the `pool`'s map method.
             # Otherwise, just use the built-in `map` function.
             if self.pool is not None:
-                map_func = self.pool.map
-            else:
                 map_func = map
+            else:
+                map_func = self.pool.map
             results = list(
                 map_func(self.log_prob_fn, (p[i] for i in range(len(p))))
             )
@@ -438,12 +438,12 @@ class EnsembleSampler(object):
         else:
             # Get the blobs dtype
             if self.blobs_dtype is not None:
-                dt = self.blobs_dtype
-            else:
                 try:
                     dt = np.atleast_1d(blob[0]).dtype
                 except ValueError:
                     dt = np.dtype("object")
+            else:
+                dt = self.blobs_dtype
             blob = np.array(blob, dtype=dt)
 
             # Deal with single blobs properly
