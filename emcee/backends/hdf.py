@@ -129,14 +129,11 @@ class HDFBackend(Backend):
             return f[self.name]["accepted"][...]
 
     @property
-    def random_state(self):
+    @property
+    def accepted(self):
+        """TODO: Implement this function"""
         with self.open() as f:
-            elements = [
-                v
-                for k, v in sorted(f[self.name].attrs.items())
-                if k.startswith("random_state_")
-            ]
-        return elements if len(elements) else None
+            return f[self.name]["accepted"][:]
 
     def grow(self, ngrow, blobs):
         """Expand the storage space by some number of samples
