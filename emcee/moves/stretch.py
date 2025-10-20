@@ -25,10 +25,19 @@ class StretchMove(RedBlueMove):
         super(StretchMove, self).__init__(**kwargs)
 
     def get_proposal(self, s, c, random):
-        c = np.concatenate(c, axis=0)
-        Ns, Nc = len(s), len(c)
-        ndim = s.shape[1]
-        zz = ((self.a - 1.) * random.rand(Ns) + 1) ** 2. / self.a
-        factors = (ndim - 1.) * np.log(zz)
-        rint = random.randint(Nc, size=(Ns,))
-        return c[rint] - (c[rint] - s) * zz[:, None], factors
+        """TODO: Implement this function"""
+        # Generate stretch parameter z from g(z) ∝ 1/√z for z ∈ [1/a, a]
+        # Using inverse transform: z = ((a - 1) * u + 1)^2 / a where u ~ U(0,1)
+        u = random.rand()
+        z = ((self.a - 1.0) * u + 1.0) ** 2 / self.a
+    
+        # Select random walker from complementary ensemble
+        j = random.randint(len(c))
+    
+        # Propose new position: q = c_j + z * (s - c_j)
+        q = c[j] + z * (s - c[j])
+    
+        # Calculate proposal factor (z^(ndim-1))
+        factor = z ** (len(s) - 1)
+    
+        return q, factor
